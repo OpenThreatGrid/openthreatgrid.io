@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * OpenThreatGrid — design tokens (Tailwind v4 CSS-first @theme)       *
+ * ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* --------------------------------------------------------------- *
+   * Brand palette — Deep Navy / Teal / Cyan / Lime / Light Gray.    *
+   * The neutral `zinc` scale is remapped to a navy-tinted ramp      *
+   * (Deep Navy #0B1D33 → Light Gray #F4F6F8) and `emerald` to Teal  *
+   * so existing utility classes adopt the brand colors site-wide.  *
+   * --------------------------------------------------------------- */
+
+  /* Neutrals → black-dominant ramp with deep-navy surfaces */
+  --color-zinc-50: #f4f6f8; /* Light Gray — primary text */
+  --color-zinc-100: #e6ecf2;
+  --color-zinc-200: #c8d4e0;
+  --color-zinc-300: #a3b4c8;
+  --color-zinc-400: #7b90a9; /* muted text */
+  --color-zinc-500: #5c7390;
+  --color-zinc-600: #45597a;
+  --color-zinc-700: #2f4763; /* strong borders */
+  --color-zinc-800: #21395c; /* borders / hairlines */
+  --color-zinc-900: #0e1d31; /* deep navy card surface */
+  --color-zinc-950: #070b14; /* near-black base surface */
+
+  /* Primary accent → Teal */
+  --color-emerald-300: #2dd4d5;
+  --color-emerald-400: #0ea5a6; /* Teal — accent text / icons */
+  --color-emerald-500: #0ea5a6; /* Teal — button surfaces */
+  --color-emerald-600: #0b8a8b;
+  --color-emerald-700: #096e6f;
+  --color-emerald-950: #04282a; /* dark text on teal buttons */
+
+  /* Secondary accent → Cyan (#22D3EE is already cyan-400) */
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+
+  /* Tertiary accent → Lime (#A3E635 is already lime-400) */
+  --color-lime-300: #bef264;
+  --color-lime-400: #a3e635;
+  --color-lime-500: #84cc16;
+
+  /* Teal glow used on primary CTAs and active telemetry surfaces */
+  --shadow-glow: 0 0 0 1px rgba(14, 165, 166, 0.4),
+    0 0 24px -4px rgba(14, 165, 166, 0.45);
+  --shadow-glow-sm: 0 0 18px -6px rgba(14, 165, 166, 0.5);
+}
+
+/* ------------------------------------------------------------------ *
+ * Base                                                                *
+ * ------------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: #04060c;
+}
+
+body {
+  @apply text-zinc-100 font-sans antialiased;
+  /* Dominant black with a deep-navy (#0B1D33) gradient wash, fixed to    *
+   * the viewport so the gradation stays put while content scrolls.       */
+  background-color: #04060c;
+  background-image:
+    radial-gradient(
+      125% 85% at 50% -12%,
+      rgba(11, 29, 51, 0.95) 0%,
+      rgba(11, 29, 51, 0.32) 38%,
+      transparent 68%
+    ),
+    radial-gradient(
+      110% 70% at 50% 118%,
+      rgba(11, 29, 51, 0.5) 0%,
+      transparent 62%
+    );
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-feature-settings: "ss01", "cv01";
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(14, 165, 166, 0.3);
+  color: #f4f6f8;
+}
+
+/* Thin, navy scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #21395c transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #1a3252;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #2f4763;
+  background-clip: padding-box;
+}
+
+/* ------------------------------------------------------------------ *
+ * Utilities                                                           *
+ * ------------------------------------------------------------------ */
+
+/* Subtle technical grid backdrop (used behind the hero) */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(94, 115, 144, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 115, 144, 0.16) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Radial fade so the grid melts into the page edges */
+.mask-radial {
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 60% at 50% 0%,
+    #000 40%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 60% at 50% 0%,
+    #000 40%,
+    transparent 100%
+  );
+}
+
+.glow {
+  box-shadow: var(--shadow-glow);
+}
+.glow-sm {
+  box-shadow: var(--shadow-glow-sm);
+}
+
+/* ------------------------------------------------------------------ *
+ * Motion — entrance reveals, ambient telemetry, micro-interactions    *
+ * ------------------------------------------------------------------ */
+
+/* Scroll-reveal: hidden until observed, then eases in. JS toggles      *
+ * .is-visible; reduced-motion + <noscript> fall back to fully shown.   */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.21, 0.6, 0.35, 1),
+    transform 0.7s cubic-bezier(0.21, 0.6, 0.35, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Slow diagonal drift of the hero grid backdrop */
+@keyframes otg-grid-pan {
+  from {
+    background-position:
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      56px 56px,
+      56px 56px;
+  }
+}
+.bg-grid.animate-grid {
+  animation: otg-grid-pan 22s linear infinite;
+}
+
+/* Vertical "sensor sweep" beam passing over the hero */
+@keyframes otg-scan {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+.scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 38%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(34, 211, 238, 0.05) 45%,
+    rgba(14, 165, 166, 0.07) 55%,
+    transparent
+  );
+  animation: otg-scan 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Blinking "live" indicator */
+@keyframes otg-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+.animate-blink {
+  animation: otg-blink 1.4s steps(1, end) infinite;
+}
+
+/* Streaming feed-row entrance + brief value flash on live updates */
+@keyframes otg-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+    background-color: rgba(14, 165, 166, 0.08);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    background-color: transparent;
+  }
+}
+.feed-row {
+  animation: otg-row-in 0.5s ease both;
+}
+@keyframes otg-flash {
+  from {
+    color: var(--color-lime-400);
+  }
+  to {
+    color: inherit;
+  }
+}
+.flash {
+  animation: otg-flash 0.9s ease both;
+}
+
+/* Slow caret blink for the terminal prompt */
+@keyframes otg-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.animate-caret {
+  animation: otg-caret 1s steps(1) infinite;
+}
+
+/* ------------------------------------------------------------------ *
+ * Markdown prose (.prose-otg) — dark cyber theme for rendered bodies  *
+ * ------------------------------------------------------------------ */
+.prose-otg {
+  @apply text-[15px] leading-relaxed text-zinc-300;
+}
+.prose-otg > * + * {
+  margin-top: 1.25em;
+}
+.prose-otg h2 {
+  @apply mt-12 mb-0 scroll-mt-24 text-xl font-semibold tracking-tight text-zinc-50;
+}
+.prose-otg h3 {
+  @apply mt-8 mb-0 scroll-mt-24 text-lg font-semibold text-zinc-100;
+}
+.prose-otg h2 + *,
+.prose-otg h3 + * {
+  margin-top: 0.75em;
+}
+.prose-otg p {
+  @apply text-zinc-300;
+}
+.prose-otg a {
+  @apply font-medium text-emerald-400 underline decoration-emerald-400/30 underline-offset-2 transition-colors hover:decoration-emerald-400;
+}
+.prose-otg strong {
+  @apply font-semibold text-zinc-100;
+}
+.prose-otg ul {
+  @apply list-disc space-y-2 pl-5 marker:text-zinc-600;
+}
+.prose-otg ol {
+  @apply list-decimal space-y-2 pl-5 marker:text-zinc-500;
+}
+.prose-otg li {
+  @apply text-zinc-300;
+}
+.prose-otg code:not(pre code) {
+  @apply rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-[0.85em] text-emerald-300;
+}
+.prose-otg pre {
+  @apply overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-900 p-4 font-mono text-[13px] leading-relaxed text-zinc-300;
+}
+.prose-otg blockquote {
+  @apply border-l-2 border-emerald-500/40 pl-4 italic text-zinc-400;
+}
+.prose-otg hr {
+  @apply border-zinc-800;
+}
+.prose-otg table {
+  @apply w-full border-collapse overflow-hidden rounded-lg text-left text-sm;
+}
+.prose-otg th {
+  @apply border-b border-zinc-800 px-3 py-2 font-mono text-xs uppercase tracking-wider text-zinc-500;
+}
+.prose-otg td {
+  @apply border-b border-zinc-800/70 px-3 py-2 font-mono text-zinc-300;
+}
+.prose-otg img {
+  @apply rounded-lg border border-zinc-800;
+}
+
+/* Filter chips (Threat Library) */
+.otg-chip {
+  @apply rounded-md border border-zinc-800 bg-zinc-900/40 px-3 py-1 font-mono text-xs text-zinc-400 transition-colors hover:border-zinc-700 hover:text-zinc-200;
+}
+.otg-chip-active {
+  @apply border-emerald-500/40 bg-emerald-500/10 text-emerald-400 hover:border-emerald-500/40 hover:text-emerald-400;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  /* Never leave revealed content hidden when motion is off */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .scan-beam,
+  .bg-grid.animate-grid {
+    animation: none !important;
+  }
+}

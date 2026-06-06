@@ -1,0 +1,29 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+}
+const { eyebrow, title, description } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-b border-zinc-800">
+  <div class="pointer-events-none absolute inset-0 bg-grid mask-radial" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute left-1/2 top-[-30%] h-[300px] w-[700px] max-w-[120vw] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[120px]"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="relative mx-auto max-w-6xl px-6 py-16 md:py-20">
+    <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">{eyebrow}</span>
+    <h1 class="mt-4 text-3xl font-semibold tracking-tight text-zinc-50 md:text-5xl">
+      {title}
+    </h1>
+    {
+      description && (
+        <p class="mt-4 max-w-2xl text-pretty text-zinc-400 md:text-lg">{description}</p>
+      )
+    }
+    <slot />
+  </div>
+</section>

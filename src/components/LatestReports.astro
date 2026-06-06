@@ -1,0 +1,95 @@
+---
+import { getCollection } from "astro:content";
+import ReportCard from "./ReportCard.astro";
+import CategoryBadge from "./CategoryBadge.astro";
+import SeverityBadge from "./SeverityBadge.astro";
+
+const severityRank = { critical: 0, high: 1, medium: 2, low: 3 } as const;
+
+const reports = (await getCollection("reports"))
+  .filter((r) => !r.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const featuredThreats = (await getCollection("threats"))
+  .filter((t) => t.data.featured)
+  .sort((a, b) => severityRank[a.data.severity] - severityRank[b.data.severity])
+  .slice(0, 4);
+---
+
+<section id="intel" class="border-b border-zinc-800">
+  <div class="mx-auto max-w-6xl px-6 py-20 md:py-28">
+    <div class="flex items-end justify-between gap-4" data-reveal>
+      <div class="max-w-2xl">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">
+          // latest intelligence
+        </span>
+        <h2 class="mt-4 text-3xl font-semibold tracking-tight text-zinc-50 md:text-4xl">
+          Fresh from the grid.
+        </h2>
+        <p class="mt-4 text-pretty text-zinc-400">
+          New threat reports and the actors, malware, and campaigns our sensors are tracking right now.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-[1fr_340px]">
+      <!-- Reports -->
+      <div data-reveal style="--reveal-delay: 80ms">
+        <div class="mb-4 flex items-center justify-between">
+          <h3 class="font-mono text-xs uppercase tracking-widest text-zinc-500">recent reports</h3>
+          <a href="/reports" class="inline-flex items-center gap-1 font-mono text-xs text-emerald-400 transition-colors hover:text-emerald-300">
+            view all
+            <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 6h8M7 3l3 3-3 3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+        <div class="flex flex-col gap-4">
+          {
+            reports.map((r) => (
+              <ReportCard
+                id={r.id}
+                title={r.data.title}
+                summary={r.data.summary}
+                author={r.data.author}
+                date={r.data.date}
+                severity={r.data.severity}
+                tags={r.data.tags}
+                readingTime={r.data.readingTime}
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Featured threats -->
+      <div data-reveal style="--reveal-delay: 200ms" class="lg:border-l lg:border-zinc-800 lg:pl-8">
+        <div class="mb-4 flex items-center justify-between">
+          <h3 class="font-mono text-xs uppercase tracking-widest text-zinc-500">tracked threats</h3>
+          <a href="/threats" class="inline-flex items-center gap-1 font-mono text-xs text-emerald-400 transition-colors hover:text-emerald-300">
+            library
+            <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 6h8M7 3l3 3-3 3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          {
+            featuredThreats.map((t) => (
+              <a href={`/threats/${t.id}`} class="group rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 transition-colors hover:border-emerald-500/30 hover:bg-zinc-900/50">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="truncate font-semibold text-zinc-100 group-hover:text-white">{t.data.name}</span>
+                  <SeverityBadge severity={t.data.severity} />
+                </div>
+                <div class="mt-2">
+                  <CategoryBadge category={t.data.category} />
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

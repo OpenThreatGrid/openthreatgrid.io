@@ -1,0 +1,21 @@
+{
+  "name": "openthreatgrid.io",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenThreatGrid — open honeynet telemetry & responsible threat intelligence.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.2.5",
+    "@fontsource-variable/geist-mono": "^5.2.5",
+    "@tailwindcss/vite": "^4.1.10",
+    "astro": "^5.9.0",
+    "tailwindcss": "^4.1.10"
+  }
+}

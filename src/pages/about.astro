@@ -1,0 +1,210 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+// Edit these to personalize the page.
+const founder = "Wahyu Rendra Aditya";
+const founderRole = "Founder & Maintainer";
+const founderUrl = "https://www.linkedin.com/in/wahyurendra/";
+const repo = "https://github.com/OpenThreatGrid";
+
+const facts = [
+  { k: "Started", v: "2026" },
+  { k: "License", v: "MIT · open source" },
+  { k: "Focus", v: "Honeynet telemetry" },
+  { k: "Sensors", v: "142 global nodes" },
+];
+
+// We thank the open ecosystem the project is built on — honest, not invented.
+const credits = [
+  {
+    name: "MITRE ATT&CK",
+    note: "The adversary tactics and techniques knowledge base behind our threat library.",
+    url: "https://attack.mitre.org",
+  },
+  {
+    name: "The Honeynet Project",
+    note: "Decades of open honeypot research that made this approach possible.",
+    url: "https://www.honeynet.org",
+  },
+  {
+    name: "STIX & TAXII (OASIS)",
+    note: "Open standards for structured, shareable threat intelligence.",
+    url: "https://oasis-open.github.io/cti-documentation/",
+  },
+  {
+    name: "The open-source community",
+    note: "Every contributor, issue, and pull request that sharpens the grid.",
+    url: repo,
+  },
+];
+---
+
+<BaseLayout
+  title="About — OpenThreatGrid"
+  description="The story behind OpenThreatGrid: an open honeynet telemetry project built to share real-world attack behavior, responsible threat intelligence, and reproducible security research with the community."
+>
+  <Navbar />
+  <main>
+    <PageHeader
+      eyebrow="// about"
+      title="The OpenThreatGrid Project"
+      description="An open project for understanding real-world adversary behavior — and sharing what we learn with the people defending against it."
+    />
+
+    <section class="mx-auto max-w-6xl px-6 py-14 md:py-20">
+      <div class="grid gap-12 lg:grid-cols-[1fr_300px]">
+        <!-- Story -->
+        <article class="prose-otg min-w-0" data-reveal>
+          <p class="text-pretty text-lg text-zinc-200">
+            Welcome to OpenThreatGrid.
+          </p>
+
+          <p>
+            Hi — I'm <strong><a href={founderUrl} target="_blank" rel="noopener noreferrer">{founder}</a></strong>, and I started OpenThreatGrid. I've spent years working
+            in and around defensive security and threat hunting, and along the way one thing kept
+            standing out: the people who most need to understand how attackers actually behave are
+            often the ones with the least access to real data about it.
+          </p>
+
+          <p>
+            In day-to-day defensive work, the most useful intelligence is frequently the hardest to
+            share — locked behind corporate boundaries and the sensitivity of real incidents.
+            OpenThreatGrid is my attempt to close that gap: a place to <strong>collect, normalize, and
+            openly publish</strong> what honeynet sensors see, so that defenders, researchers,
+            students, and security communities can study adversary behavior from real telemetry rather
+            than guesswork.
+          </p>
+
+          <h2>What you'll find here</h2>
+          <p>
+            Three things, all built on the same open dataset:
+          </p>
+          <ul>
+            <li>
+              <strong>Open telemetry</strong> — live honeynet signal published as queryable data, not
+              a gated feed. Pull it straight from the API and reproduce any finding.
+            </li>
+            <li>
+              <strong>A threat library &amp; reports</strong> — malware, actors, tools, and campaigns
+              mapped to MITRE ATT&amp;CK, alongside written analysis of what the grid is seeing.
+            </li>
+            <li>
+              <strong>Reproducible workflows</strong> — versioned datasets and documented pipelines so
+              research holds up to scrutiny by design, not by trust.
+            </li>
+          </ul>
+
+          <h2>Why open</h2>
+          <p>
+            I believe defense is a collective effort. By sharing experience, indicators, and method —
+            transparently and responsibly — we strengthen everyone's posture against emerging threats.
+            Every sensor deployed and every contribution merged makes the shared picture of real-world
+            adversaries a little sharper.
+          </p>
+
+          <p>
+            If that resonates, the best way to get involved is to
+            <a href={repo} target="_blank" rel="noopener noreferrer">deploy a sensor or open a pull
+            request on GitHub</a>. Thank you for visiting — I'm glad to have you along for the journey.
+          </p>
+        </article>
+
+        <!-- Facts sidebar -->
+        <aside class="lg:sticky lg:top-24 lg:self-start" data-reveal style="--reveal-delay: 120ms">
+          <div class="rounded-xl border border-zinc-800 bg-zinc-950 p-5">
+            <div class="flex items-center gap-2 border-b border-zinc-800 pb-4">
+              <span class="grid h-9 w-9 place-items-center rounded-lg border border-zinc-800 bg-zinc-900">
+                <span class="h-2 w-2 animate-blink rounded-full bg-lime-400"></span>
+              </span>
+              <div>
+                <a
+                  href={founderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group/name inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-100 transition-colors hover:text-emerald-400"
+                >
+                  {founder}
+                  <svg class="h-3.5 w-3.5 text-zinc-600 transition-colors group-hover/name:text-emerald-400" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M13.6 0H2.4A2.4 2.4 0 000 2.4v11.2A2.4 2.4 0 002.4 16h11.2a2.4 2.4 0 002.4-2.4V2.4A2.4 2.4 0 0013.6 0zM4.8 13.6H2.4V6.4h2.4v7.2zM3.6 5.3a1.4 1.4 0 110-2.8 1.4 1.4 0 010 2.8zm10 8.3h-2.4V9.9c0-.9 0-2-1.2-2s-1.4 1-1.4 2v3.7H6.2V6.4h2.3v1h0a2.5 2.5 0 012.3-1.2c2.4 0 2.8 1.6 2.8 3.6v3.8z"></path>
+                  </svg>
+                </a>
+                <p class="font-mono text-[11px] text-zinc-500">{founderRole}</p>
+              </div>
+            </div>
+            <dl class="mt-4 space-y-3">
+              {
+                facts.map((f) => (
+                  <div class="flex items-center justify-between gap-3">
+                    <dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">{f.k}</dt>
+                    <dd class="font-mono text-xs text-zinc-200">{f.v}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <a
+              href={repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900/50 px-4 py-2.5 text-sm font-semibold text-zinc-200 transition-colors hover:border-zinc-600 hover:text-white"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+              </svg>
+              View on GitHub
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Acknowledgments -->
+    <section class="border-t border-zinc-800">
+      <div class="mx-auto max-w-6xl px-6 py-16 md:py-20">
+        <div class="max-w-2xl" data-reveal>
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">
+            // acknowledgments
+          </span>
+          <h2 class="mt-4 text-2xl font-semibold tracking-tight text-zinc-50 md:text-3xl">
+            Standing on open shoulders.
+          </h2>
+          <p class="mt-3 text-pretty text-zinc-400">
+            OpenThreatGrid exists because of the open frameworks, communities, and contributors that
+            came before it. With gratitude to:
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-px overflow-hidden rounded-xl border border-zinc-800 bg-zinc-800 sm:grid-cols-2">
+          {
+            credits.map((c, i) => (
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-reveal
+                style={`--reveal-delay: ${i * 80}ms`}
+                class="group bg-zinc-950 p-6 transition-colors hover:bg-zinc-900/50"
+              >
+                <div class="flex items-center justify-between">
+                  <h3 class="font-semibold text-zinc-100 group-hover:text-white">{c.name}</h3>
+                  <svg class="h-4 w-4 text-zinc-600 transition-colors group-hover:text-emerald-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M5 11L11 5M11 5H6M11 5v5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400">{c.note}</p>
+              </a>
+            ))
+          }
+        </div>
+
+        <p class="mt-10 text-pretty font-mono text-sm text-zinc-500" data-reveal>
+          Thank you for visiting OpenThreatGrid — here's to our collective journey in defensive
+          security. <span class="text-emerald-400">Defensive by design.</span>
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,90 @@
+---
+const pillars = [
+  {
+    id: "01",
+    title: "Open Telemetry",
+    body: "Raw honeynet signal — connection attempts, payloads, and credential probes — captured at the edge and published as open, queryable datasets. No black boxes, no gated feeds.",
+    icon: "telemetry",
+  },
+  {
+    id: "02",
+    title: "Collaborative Intelligence",
+    body: "Threat indicators are normalized, deduplicated, and shared responsibly across the community. Contributors enrich the grid; everyone inherits the collective view of active adversaries.",
+    icon: "share",
+  },
+  {
+    id: "03",
+    title: "Reproducible Research",
+    body: "Versioned datasets and deterministic pipelines mean a finding can be re-run, audited, and cited. Security research that holds up to scrutiny — by design, not by trust.",
+    icon: "flask",
+  },
+  {
+    id: "04",
+    title: "Community & Education",
+    body: "Built for students and defenders learning the craft. Real attack data, documented workflows, and an open sensor stack you can deploy in an afternoon to study the threat landscape firsthand.",
+    icon: "users",
+  },
+];
+---
+
+<section id="pillars" class="border-b border-zinc-800">
+  <div class="mx-auto max-w-6xl px-6 py-20 md:py-28">
+    <div class="max-w-2xl" data-reveal>
+      <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">
+        // core pillars
+      </span>
+      <h2 class="mt-4 text-3xl font-semibold tracking-tight text-zinc-50 md:text-4xl">
+        An open architecture for understanding attackers.
+      </h2>
+      <p class="mt-4 text-pretty text-zinc-400">
+        Four principles hold the grid together — each one a deliberate choice toward transparency,
+        rigor, and shared defense.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-zinc-800 bg-zinc-800 md:grid-cols-2">
+      {
+        pillars.map((p, i) => (
+          <div
+            data-reveal
+            style={`--reveal-delay: ${i * 90}ms`}
+            class="group relative bg-zinc-950 p-7 transition-colors hover:bg-zinc-900/50"
+          >
+            <div class="flex items-center justify-between">
+              <span class="grid h-10 w-10 place-items-center rounded-lg border border-zinc-800 bg-zinc-900 text-emerald-400 transition-all duration-300 group-hover:border-emerald-500/30 group-hover:-translate-y-0.5">
+                {p.icon === "telemetry" && (
+                  <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 10a8 8 0 0116 0M5 10a5 5 0 0110 0" />
+                    <circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none" />
+                  </svg>
+                )}
+                {p.icon === "share" && (
+                  <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="5" cy="10" r="2" /><circle cx="15" cy="5" r="2" /><circle cx="15" cy="15" r="2" />
+                    <path d="M6.8 9l6.4-3M6.8 11l6.4 3" />
+                  </svg>
+                )}
+                {p.icon === "flask" && (
+                  <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 2v5L4 15a1.5 1.5 0 001.3 2.3h9.4A1.5 1.5 0 0016 15L12 7V2M7 2h6M6.5 12h7" />
+                  </svg>
+                )}
+                {p.icon === "users" && (
+                  <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="7" cy="7" r="2.5" /><path d="M2.5 16a4.5 4.5 0 019 0" />
+                    <path d="M13 5a2.5 2.5 0 010 5M14 16a4.5 4.5 0 00-2.5-4" />
+                  </svg>
+                )}
+              </span>
+              <span class="font-mono text-xs text-zinc-700 transition-colors group-hover:text-zinc-500">
+                {p.id}
+              </span>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-zinc-100">{p.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">{p.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

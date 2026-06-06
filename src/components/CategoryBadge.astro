@@ -1,0 +1,31 @@
+---
+interface Props {
+  category: "malware" | "apt" | "tool" | "campaign" | "vulnerability";
+  class?: string;
+}
+const { category, class: className = "" } = Astro.props;
+
+const label: Record<Props["category"], string> = {
+  malware: "Malware",
+  apt: "Threat Actor",
+  tool: "Tool",
+  campaign: "Campaign",
+  vulnerability: "Vulnerability",
+};
+---
+
+<span
+  class:list={[
+    "inline-flex items-center gap-1.5 rounded-md border border-zinc-700 bg-zinc-800/60 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-zinc-300",
+    className,
+  ]}
+>
+  <svg class="h-3 w-3 text-zinc-500" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+    {category === "malware" && <path d="M6 1.5 1.5 4v4L6 10.5 10.5 8V4L6 1.5Z" stroke-linejoin="round" />}
+    {category === "apt" && <><circle cx="6" cy="4" r="2" /><path d="M2.5 10a3.5 3.5 0 017 0" stroke-linecap="round" /></>}
+    {category === "tool" && <path d="M8 1.5a2.5 2.5 0 00-2.2 3.7L1.5 9.5l1 1L6.8 6.2A2.5 2.5 0 008 1.5Z" stroke-linejoin="round" />}
+    {category === "campaign" && <><path d="M2 6h8M6 2v8" stroke-linecap="round" /><circle cx="6" cy="6" r="4.5" /></>}
+    {category === "vulnerability" && <path d="M6 1.5v4M6 8v.5M6 1.5 1.5 9.5h9L6 1.5Z" stroke-linejoin="round" stroke-linecap="round" />}
+  </svg>
+  {label[category]}
+</span>

@@ -1,0 +1,174 @@
+---
+const grid = "https://otg.openthreatgrid.io";
+const repo = "https://github.com/OpenThreatGrid";
+---
+
+<section class="relative overflow-hidden border-b border-zinc-800">
+  <!-- Animated grid backdrop -->
+  <div class="pointer-events-none absolute inset-0 bg-grid animate-grid mask-radial" aria-hidden="true"></div>
+  <!-- Sensor sweep beam -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="scan-beam"></div>
+  </div>
+  <!-- Teal aura -->
+  <div
+    class="pointer-events-none absolute left-1/2 top-[-12%] h-[460px] w-[860px] max-w-[120vw] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[130px]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-6xl px-6 pb-16 pt-20 md:pb-20 md:pt-28">
+    <div class="mx-auto max-w-3xl text-center">
+      <!-- Eyebrow -->
+      <span
+        data-reveal
+        class="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-400"
+      >
+        <span class="relative flex h-1.5 w-1.5">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime-400 opacity-75"></span>
+          <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime-400"></span>
+        </span>
+        OPEN HONEYNET TELEMETRY
+      </span>
+
+      <!-- Headline -->
+      <h1
+        data-reveal
+        style="--reveal-delay: 90ms"
+        class="mt-6 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-zinc-50 sm:text-5xl md:text-6xl"
+      >
+        Decoding Adversary Behavior<br class="hidden sm:block" />
+        Through <span class="text-emerald-400">Open Telemetry</span>.
+      </h1>
+
+      <!-- Mission -->
+      <p
+        data-reveal
+        style="--reveal-delay: 170ms"
+        class="mx-auto mt-6 max-w-2xl text-pretty text-base leading-relaxed text-zinc-400 md:text-lg"
+      >
+        OpenThreatGrid helps defenders, researchers, students, and security communities understand
+        real-world attack behavior through open honeynet telemetry, responsible threat intelligence
+        sharing, and reproducible security research workflows.
+      </p>
+
+      <!-- CTAs -->
+      <div
+        data-reveal
+        style="--reveal-delay: 250ms"
+        class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+      >
+        <a
+          href={grid}
+          class="glow group inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-6 text-sm font-semibold text-emerald-950 transition-all hover:bg-emerald-400 hover:shadow-[0_0_32px_-4px_rgba(14,165,166,0.6)] sm:w-auto"
+        >
+          Explore Live Grid
+          <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <a
+          href={repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900/40 px-6 text-sm font-semibold text-zinc-200 transition-colors hover:border-zinc-600 hover:bg-zinc-900 sm:w-auto"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+          </svg>
+          Deploy a Sensor
+        </a>
+      </div>
+    </div>
+
+    <!-- Live attack feed console -->
+    <div
+      data-reveal
+      style="--reveal-delay: 340ms"
+      class="mx-auto mt-14 max-w-3xl overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/70 shadow-2xl backdrop-blur-sm"
+    >
+      <div class="flex items-center justify-between border-b border-zinc-800 px-4 py-2.5">
+        <div class="flex items-center gap-2 font-mono text-xs text-zinc-500">
+          <svg class="h-3.5 w-3.5 text-zinc-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <rect x="2" y="3" width="12" height="10" rx="1.5" /><path d="M2 6h12" />
+          </svg>
+          live_feed.log
+        </div>
+        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-emerald-400">
+          <span class="h-1.5 w-1.5 animate-blink rounded-full bg-emerald-400"></span>
+          streaming
+        </span>
+      </div>
+      <ul
+        id="otg-attack-feed"
+        class="h-[168px] overflow-hidden px-4 py-3 font-mono text-[12.5px] leading-6"
+        aria-live="off"
+      >
+        <!-- rows injected by script; static fallback below -->
+        <li class="flex items-center gap-3 text-zinc-500">
+          <span class="text-emerald-400">›</span> initializing sensor stream…
+        </li>
+      </ul>
+    </div>
+
+    <p data-reveal style="--reveal-delay: 420ms" class="mt-5 text-center font-mono text-xs text-zinc-600">
+      $ curl -s otg-api.openthreatgrid.io/v1/intel/latest<span class="animate-caret text-emerald-400">_</span>
+    </p>
+  </div>
+</section>
+
+<script>
+  const feed = document.getElementById("otg-attack-feed");
+  if (feed) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const octet = () => Math.floor(Math.random() * 254) + 1;
+    const ip = () => {
+      const bases = ["203.0.113", "198.51.100", "192.0.2", "198.18.0", "203.0.113", "100.64.0"];
+      return `${bases[Math.floor(Math.random() * bases.length)]}.${octet()}`;
+    };
+    const attacks: [string, string][] = [
+      ["ssh-bruteforce", "text-orange-400"],
+      ["http-exploit", "text-red-400"],
+      ["telnet-botnet", "text-amber-400"],
+      ["jndi-probe", "text-red-400"],
+      ["port-scan", "text-lime-400"],
+      ["smb-exploit", "text-orange-400"],
+      ["credential-stuffing", "text-amber-400"],
+      ["web-shell-drop", "text-red-400"],
+    ];
+    const geos = ["NL", "CN", "RU", "US", "BR", "IN", "DE", "VN", "KR", "SG", "FR", "TR"];
+    const MAX = 6;
+
+    function ts() {
+      const d = new Date();
+      const p = (n: number) => String(n).padStart(2, "0");
+      return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    }
+
+    function addRow() {
+      const [type, color] = attacks[Math.floor(Math.random() * attacks.length)];
+      const geo = geos[Math.floor(Math.random() * geos.length)];
+      const li = document.createElement("li");
+      li.className = "feed-row flex items-center gap-2.5 whitespace-nowrap text-zinc-400";
+      li.innerHTML =
+        `<span class="text-zinc-600">${ts()}</span>` +
+        `<span class="text-zinc-300">${ip().padEnd(15, " ")}</span>` +
+        `<span class="text-zinc-700">→</span>` +
+        `<span class="${color}">${type}</span>` +
+        `<span class="ml-auto text-zinc-600">${geo}</span>`;
+      feed.prepend(li);
+      while (feed.children.length > MAX) feed.lastElementChild?.remove();
+    }
+
+    // Seed a few rows immediately, then stream (unless reduced motion)
+    feed.innerHTML = "";
+    for (let i = 0; i < MAX; i++) addRow();
+    if (!reduce) {
+      const loop = () => {
+        addRow();
+        window.setTimeout(loop, 1600 + Math.random() * 1800);
+      };
+      window.setTimeout(loop, 1800);
+    }
+  }
+</script>

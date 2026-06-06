@@ -1,0 +1,32 @@
+---
+interface Props {
+  severity: "critical" | "high" | "medium" | "low";
+  class?: string;
+}
+const { severity, class: className = "" } = Astro.props;
+
+const styles: Record<Props["severity"], string> = {
+  critical: "text-red-400 bg-red-500/10 border-red-500/20",
+  high: "text-orange-400 bg-orange-500/10 border-orange-500/20",
+  medium: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+  low: "text-lime-400 bg-lime-500/10 border-lime-500/20",
+};
+
+const dot: Record<Props["severity"], string> = {
+  critical: "bg-red-400",
+  high: "bg-orange-400",
+  medium: "bg-amber-400",
+  low: "bg-lime-400",
+};
+---
+
+<span
+  class:list={[
+    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider",
+    styles[severity],
+    className,
+  ]}
+>
+  <span class:list={["h-1.5 w-1.5 rounded-full", dot[severity]]} aria-hidden="true"></span>
+  {severity}
+</span>

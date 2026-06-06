@@ -1,0 +1,112 @@
+---
+const curlCmd = "curl -s https://otg-api.openthreatgrid.io/v1/intel/latest";
+---
+
+<section id="quickstart" class="border-b border-zinc-800">
+  <div class="mx-auto max-w-6xl px-6 py-20 md:py-28">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
+      <!-- Copy -->
+      <div class="max-w-lg" data-reveal>
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">
+          // quickstart
+        </span>
+        <h2 class="mt-4 text-3xl font-semibold tracking-tight text-zinc-50 md:text-4xl">
+          Query the grid in one request.
+        </h2>
+        <p class="mt-4 text-pretty text-zinc-400">
+          The OpenThreatGrid API serves freshly aggregated indicators over plain HTTP — no auth keys
+          to start, no rate-limit gymnastics. Pipe it into your SIEM, notebook, or detection pipeline.
+        </p>
+        <ul class="mt-7 space-y-3 font-mono text-sm">
+          <li class="flex items-start gap-3 text-zinc-300">
+            <span class="mt-0.5 text-emerald-400" aria-hidden="true">→</span>
+            Structured JSON: IPs, ASN, attack class, geo, severity
+          </li>
+          <li class="flex items-start gap-3 text-zinc-300">
+            <span class="mt-0.5 text-emerald-400" aria-hidden="true">→</span>
+            Updated continuously from 142 global sensors
+          </li>
+          <li class="flex items-start gap-3 text-zinc-300">
+            <span class="mt-0.5 text-emerald-400" aria-hidden="true">→</span>
+            Open schema, stable versioning at /v1
+          </li>
+        </ul>
+      </div>
+
+      <!-- Terminal -->
+      <div data-reveal style="--reveal-delay: 120ms" class="glow-sm overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 shadow-2xl">
+        <!-- Title bar -->
+        <div class="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/80 px-4 py-3">
+          <div class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="h-3 w-3 rounded-full bg-zinc-700"></span>
+            <span class="h-3 w-3 rounded-full bg-zinc-700"></span>
+            <span class="h-3 w-3 rounded-full bg-zinc-700"></span>
+          </div>
+          <span class="font-mono text-xs text-zinc-500">intel — bash — 80×24</span>
+          <button
+            type="button"
+            id="otg-copy-btn"
+            data-clipboard={curlCmd}
+            class="inline-flex items-center gap-1.5 rounded-md border border-zinc-700 bg-zinc-800/60 px-2.5 py-1 font-mono text-xs text-zinc-300 transition-colors hover:border-zinc-600 hover:text-zinc-100"
+            aria-label="Copy command to clipboard"
+          >
+            <svg id="otg-copy-icon" class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="5" y="5" width="8" height="9" rx="1.5"></rect>
+              <path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"></path>
+            </svg>
+            <span id="otg-copy-label">Copy</span>
+          </button>
+        </div>
+
+        <!-- Body -->
+        <div class="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed">
+          <pre class="text-zinc-300"><span class="select-none text-emerald-400">$</span> {curlCmd}</pre>
+          <pre class="mt-3 text-zinc-500"><span class="text-zinc-600">{"// 200 OK — application/json"}</span>
+<span class="text-zinc-300">{"{"}</span>
+  <span class="text-cyan-400">"generated_at"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"2026-06-06T00:00:00Z"</span><span class="text-zinc-500">,</span>
+  <span class="text-cyan-400">"count"</span><span class="text-zinc-500">: </span><span class="text-amber-300">3</span><span class="text-zinc-500">,</span>
+  <span class="text-cyan-400">"indicators"</span><span class="text-zinc-500">: [</span>
+    <span class="text-zinc-300">{"{"}</span> <span class="text-cyan-400">"ip"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"203.0.113.47"</span><span class="text-zinc-500">, </span><span class="text-cyan-400">"asn"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"AS14061"</span><span class="text-zinc-500">, </span><span class="text-cyan-400">"attack"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"ssh-bruteforce"</span><span class="text-zinc-500">, </span><span class="text-cyan-400">"geo"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"NL"</span><span class="text-zinc-500">, </span><span class="text-cyan-400">"severity"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"high"</span> <span class="text-zinc-300">{"}"}</span><span class="text-zinc-500">,</span>
+    <span class="text-zinc-300">{"{"}</span> <span class="text-cyan-400">"ip"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"198.51.100.22"</span><span class="text-zinc-500">, </span><span class="text-cyan-400">"asn"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"AS4837"</span><span class="text-zinc-500">, </span><span class="text-cyan-400">"attack"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"http-exploit"</span><span class="text-zinc-500">, </span><span class="text-cyan-400">"geo"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"CN"</span><span class="text-zinc-500">, </span><span class="text-cyan-400">"severity"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"critical"</span> <span class="text-zinc-300">{"}"}</span><span class="text-zinc-500">,</span>
+    <span class="text-zinc-300">{"{"}</span> <span class="text-cyan-400">"ip"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"192.0.2.180"</span><span class="text-zinc-500">, </span><span class="text-cyan-400">"asn"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"AS9009"</span><span class="text-zinc-500">, </span><span class="text-cyan-400">"attack"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"telnet-botnet"</span><span class="text-zinc-500">, </span><span class="text-cyan-400">"geo"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"RU"</span><span class="text-zinc-500">, </span><span class="text-cyan-400">"severity"</span><span class="text-zinc-500">: </span><span class="text-emerald-400">"medium"</span> <span class="text-zinc-300">{"}"}</span>
+  <span class="text-zinc-500">]</span>
+<span class="text-zinc-300">{"}"}</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById("otg-copy-btn");
+  const label = document.getElementById("otg-copy-label");
+  if (btn && label) {
+    const original = label.textContent;
+    btn.addEventListener("click", async () => {
+      const text = btn.getAttribute("data-clipboard") ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Fallback for older / non-secure contexts
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch {
+          /* no-op */
+        }
+        document.body.removeChild(ta);
+      }
+      label.textContent = "Copied";
+      btn.classList.add("text-emerald-400", "border-emerald-500/40");
+      window.setTimeout(() => {
+        label.textContent = original;
+        btn.classList.remove("text-emerald-400", "border-emerald-500/40");
+      }, 1600);
+    });
+  }
+</script>

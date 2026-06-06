@@ -1,0 +1,97 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+
+const year = new Date().getFullYear();
+const repo = "https://github.com/OpenThreatGrid";
+const internalLinks = [
+  { label: "Threat Library", href: "/threats" },
+  { label: "Reports", href: "/reports" },
+  { label: "About", href: "/about" },
+];
+const externalLinks = [
+  { label: "Live Grid", href: "https://otg.openthreatgrid.io" },
+  { label: "API", href: "https://otg-api.openthreatgrid.io" },
+  { label: "GitHub", href: repo },
+];
+---
+
+<!-- Final CTA -->
+<section class="relative overflow-hidden border-b border-zinc-800">
+  <div
+    class="pointer-events-none absolute left-1/2 bottom-[-40%] h-[360px] w-[720px] max-w-[120vw] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[120px]"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="relative mx-auto max-w-6xl px-6 py-20 text-center md:py-24">
+    <h2 class="mx-auto max-w-2xl text-balance text-3xl font-semibold tracking-tight text-zinc-50 md:text-4xl">
+      Deploy a sensor. Strengthen the grid.
+    </h2>
+    <p class="mx-auto mt-4 max-w-xl text-pretty text-zinc-400">
+      Every node sharpens the collective view of real-world adversaries. Spin one up and contribute
+      to open, reproducible defense.
+    </p>
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a
+        href={repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="glow inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-emerald-500 px-6 text-sm font-semibold text-emerald-950 transition-all hover:bg-emerald-400"
+      >
+        Get Started on GitHub
+      </a>
+      <a
+        href="https://otg.openthreatgrid.io"
+        class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900/40 px-6 text-sm font-semibold text-zinc-200 transition-colors hover:border-zinc-600 hover:bg-zinc-900"
+      >
+        View Live Telemetry
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-zinc-950">
+  <div class="mx-auto max-w-6xl px-6 py-10">
+    <div class="flex flex-col items-center justify-between gap-6 sm:flex-row">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <Image src={logo} alt="" width={64} densities={[1, 2]} loading="lazy" class="h-8 w-auto" />
+        <span class="text-sm font-semibold tracking-tight text-zinc-200">OpenThreatGrid</span>
+      </div>
+
+      <!-- Links -->
+      <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2" aria-label="Footer">
+        {
+          internalLinks.map((l) => (
+            <a
+              href={l.href}
+              class="text-sm text-zinc-400 transition-colors hover:text-zinc-100"
+            >
+              {l.label}
+            </a>
+          ))
+        }
+        {
+          externalLinks.map((l) => (
+            <a
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm text-zinc-400 transition-colors hover:text-zinc-100"
+            >
+              {l.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-zinc-800 pt-6 sm:flex-row">
+      <p class="font-mono text-xs text-zinc-600">
+        © {year} OpenThreatGrid · open-source · MIT
+      </p>
+      <p class="font-mono text-xs text-emerald-400/80">Defensive by design.</p>
+    </div>
+  </div>
+</footer>

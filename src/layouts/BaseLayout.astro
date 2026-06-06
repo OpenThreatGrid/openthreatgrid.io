@@ -1,0 +1,153 @@
+---
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = "OpenThreatGrid — Decoding Adversary Behavior Through Open Telemetry",
+  description = "Open honeynet telemetry, responsible threat intelligence sharing, and reproducible security research workflows for defenders, researchers, students, and security communities.",
+  image = "/og.png",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://openthreatgrid.io");
+const ogImage = new URL(image, Astro.site ?? "https://openthreatgrid.io");
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Icons & theme -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#04060c" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenThreatGrid" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Without JS, never hide reveal content -->
+    <noscript>
+      <style>
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body class="min-h-screen overflow-x-hidden">
+    <slot />
+
+    <script>
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // --- Scroll reveals -------------------------------------------------
+      const reveals = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      if (reduce || !("IntersectionObserver" in window)) {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+        );
+        reveals.forEach((el) => io.observe(el));
+      }
+
+      // --- Count-up metrics ----------------------------------------------
+      const fmt = (n: number) => n.toLocaleString("en-US");
+
+      function countUp(el: HTMLElement) {
+        const target = parseFloat(el.dataset.countup || "0");
+        if (reduce) {
+          el.textContent = fmt(target);
+          el.dataset.current = String(target);
+          return;
+        }
+        const duration = 1400;
+        const start = performance.now();
+        function tick(now: number) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(tick);
+          else {
+            el.textContent = fmt(target);
+            el.dataset.current = String(target);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // --- Live increment (ingested events feel "live") ------------------
+      function startLive(el: HTMLElement) {
+        if (reduce) return;
+        const min = parseInt(el.dataset.liveMin || "40", 10);
+        const max = parseInt(el.dataset.liveMax || "260", 10);
+        window.setInterval(() => {
+          const cur = parseFloat(el.dataset.current || el.dataset.countup || "0");
+          const next = cur + Math.floor(min + Math.random() * (max - min));
+          el.dataset.current = String(next);
+          el.textContent = fmt(next);
+          el.classList.remove("flash");
+          void el.offsetWidth; // restart animation
+          el.classList.add("flash");
+        }, 2400 + Math.random() * 1600);
+      }
+
+      const counters = document.querySelectorAll<HTMLElement>("[data-countup]");
+      const runCounter = (el: HTMLElement) => {
+        countUp(el);
+        if (el.hasAttribute("data-live")) {
+          window.setTimeout(() => startLive(el), 1500);
+        }
+      };
+      if (!("IntersectionObserver" in window)) {
+        counters.forEach(runCounter);
+      } else {
+        const io2 = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                runCounter(entry.target as HTMLElement);
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.5 }
+        );
+        counters.forEach((el) => io2.observe(el));
+      }
+    </script>
+  </body>
+</html>

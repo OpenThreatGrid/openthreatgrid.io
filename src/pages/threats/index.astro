@@ -1,0 +1,153 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import ThreatCard from "../../components/ThreatCard.astro";
+
+const severityRank = { critical: 0, high: 1, medium: 2, low: 3 } as const;
+
+const threats = (await getCollection("threats")).sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  if (severityRank[a.data.severity] !== severityRank[b.data.severity])
+    return severityRank[a.data.severity] - severityRank[b.data.severity];
+  return b.data.lastSeen.getTime() - a.data.lastSeen.getTime();
+});
+
+const categories = ["malware", "apt", "tool", "campaign", "vulnerability"] as const;
+const categoryLabel: Record<string, string> = {
+  malware: "Malware",
+  apt: "Threat Actor",
+  tool: "Tool",
+  campaign: "Campaign",
+  vulnerability: "Vulnerability",
+};
+const severities = ["critical", "high", "medium", "low"] as const;
+---
+
+<BaseLayout
+  title="Threat Library — OpenThreatGrid"
+  description="A searchable catalog of malware, threat actors, tools, and campaigns observed across the OpenThreatGrid honeynet, with MITRE ATT&CK mappings and indicators of compromise."
+>
+  <Navbar />
+  <main>
+    <PageHeader
+      eyebrow="// threat library"
+      title="Threat Library"
+      description="An open, searchable catalog of adversary tooling, malware families, actors, and campaigns observed across the grid — each mapped to MITRE ATT&CK with associated indicators."
+    >
+      <div class="mt-8 flex flex-col gap-4">
+        <!-- Search -->
+        <div class="relative max-w-md">
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5" /><path d="M11 11l3 3" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="threat-search"
+            placeholder="Search threats, aliases, tags…"
+            autocomplete="off"
+            class="w-full rounded-lg border border-zinc-800 bg-zinc-900/60 py-2.5 pl-10 pr-4 font-mono text-sm text-zinc-200 placeholder:text-zinc-600 focus:border-emerald-500/40 focus:outline-none focus:ring-1 focus:ring-emerald-500/30"
+          />
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-600">category:</span>
+          <button type="button" data-filter-cat="all" class="otg-chip otg-chip-active">All</button>
+          {categories.map((c) => (
+            <button type="button" data-filter-cat={c} class="otg-chip">{categoryLabel[c]}</button>
+          ))}
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-600">severity:</span>
+          <button type="button" data-filter-sev="all" class="otg-chip otg-chip-active">All</button>
+          {severities.map((s) => (
+            <button type="button" data-filter-sev={s} class="otg-chip capitalize">{s}</button>
+          ))}
+        </div>
+      </div>
+    </PageHeader>
+
+    <section class="mx-auto max-w-6xl px-6 py-12 md:py-16">
+      <div class="mb-5 flex items-center justify-between font-mono text-xs text-zinc-500">
+        <span><span id="threat-count">{threats.length}</span> / {threats.length} entries</span>
+        <span class="uppercase tracking-wider">sorted: featured · severity · last seen</span>
+      </div>
+
+      <div id="threat-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          threats.map((t) => (
+            <ThreatCard
+              id={t.id}
+              name={t.data.name}
+              category={t.data.category}
+              severity={t.data.severity}
+              summary={t.data.summary}
+              tags={t.data.tags}
+              aliases={t.data.aliases}
+              lastSeen={t.data.lastSeen}
+            />
+          ))
+        }
+      </div>
+
+      <div id="threat-empty" class="hidden py-20 text-center">
+        <p class="font-mono text-sm text-zinc-500">// no threats match your filters</p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  const search = document.getElementById("threat-search") as HTMLInputElement | null;
+  const grid = document.getElementById("threat-grid");
+  const empty = document.getElementById("threat-empty");
+  const countEl = document.getElementById("threat-count");
+  const catBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter-cat]"));
+  const sevBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter-sev]"));
+
+  let activeCat = "all";
+  let activeSev = "all";
+
+  function setActive(btns: HTMLButtonElement[], el: HTMLButtonElement) {
+    btns.forEach((b) => b.classList.remove("otg-chip-active"));
+    el.classList.add("otg-chip-active");
+  }
+
+  function apply() {
+    if (!grid) return;
+    const q = (search?.value ?? "").trim().toLowerCase();
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>(".otg-threat"));
+    let visible = 0;
+    cards.forEach((card) => {
+      const matchCat = activeCat === "all" || card.dataset.category === activeCat;
+      const matchSev = activeSev === "all" || card.dataset.severity === activeSev;
+      const matchText = q === "" || (card.dataset.search ?? "").includes(q);
+      const show = matchCat && matchSev && matchText;
+      card.classList.toggle("hidden", !show);
+      if (show) visible++;
+    });
+    if (countEl) countEl.textContent = String(visible);
+    empty?.classList.toggle("hidden", visible !== 0);
+    grid.classList.toggle("hidden", visible === 0);
+  }
+
+  catBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      activeCat = b.dataset.filterCat ?? "all";
+      setActive(catBtns, b);
+      apply();
+    })
+  );
+  sevBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      activeSev = b.dataset.filterSev ?? "all";
+      setActive(sevBtns, b);
+      apply();
+    })
+  );
+  search?.addEventListener("input", apply);
+</script>
